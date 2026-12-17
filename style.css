@@ -1,0 +1,95 @@
+:root {
+  --bg: #10131a;
+  --painel: #171b26;
+  --borda: #262d42;
+  --texto: #e8ecf6;
+  --muted: #9aa5bf;
+  --acento: #4cc38a;
+  --acento-escuro: #123524;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--texto);
+  display: flex;
+  overflow: hidden;
+}
+
+/* ---------- palco / fundos ---------- */
+#palco { position: relative; flex: 1; min-width: 0; }
+#cena { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
+#cena:active { cursor: grabbing; }
+body[data-fundo="escuro"] #palco {
+  background: radial-gradient(120% 90% at 50% 20%, #232b45 0%, #12151f 60%, #0b0e15 100%);
+}
+body[data-fundo="verde"] #palco { background: #00b140; }
+body[data-fundo="transparente"] #palco {
+  /* xadrez só para você enxergar a transparência fora do OBS */
+  background:
+    repeating-conic-gradient(#2a2f3d 0% 25%, #1d212e 0% 50%) 0 0 / 28px 28px;
+}
+/* modo OBS: transparência de verdade, sem xadrez */
+body.obs { background: transparent; }
+body.obs #palco { background: transparent !important; }
+body.obs #painel, body.obs #preview { display: none !important; }
+
+#preview {
+  position: absolute; right: 14px; bottom: 14px;
+  width: 176px; aspect-ratio: 4 / 3; object-fit: cover;
+  border-radius: 10px; border: 1px solid var(--borda);
+  background: #000; z-index: 3;
+}
+#preview.espelhado { transform: scaleX(-1); }
+#aviso-obs {
+  position: absolute; inset: auto 0 24px 0; text-align: center;
+  color: #fff; text-shadow: 0 1px 6px #000; font-size: 15px; z-index: 4;
+  pointer-events: none;
+}
+
+/* ---------- painel ---------- */
+#painel {
+  width: 320px; flex: 0 0 320px; height: 100%; overflow-y: auto;
+  background: var(--painel); border-left: 1px solid var(--borda);
+  padding: 18px 18px 24px;
+}
+#painel h1 { font-size: 21px; margin: 0 0 6px; letter-spacing: .2px; }
+#painel h2 {
+  font-size: 12px; text-transform: uppercase; letter-spacing: .12em;
+  color: var(--muted); margin: 20px 0 8px;
+}
+.sub { color: var(--muted); font-size: 13.5px; line-height: 1.45; margin: 0; }
+.sub strong { color: var(--texto); }
+.dica { color: var(--muted); font-size: 12.5px; line-height: 1.45; margin: 8px 0 0; }
+code { background: #0e1119; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+
+button, .botao {
+  display: block; width: 100%; margin: 0 0 8px; padding: 10px 12px;
+  background: #1f2536; color: var(--texto);
+  border: 1px solid var(--borda); border-radius: 9px;
+  font-size: 14px; text-align: center; cursor: pointer;
+}
+button:hover, .botao:hover { border-color: #3a4566; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button.principal { background: var(--acento-escuro); border-color: #1e5c3d; }
+button.principal.ligado { background: #4a1f24; border-color: #7a2e38; }
+button.ativo { border-color: var(--acento); color: var(--acento); }
+.linha { display: flex; gap: 8px; }
+.linha > * { flex: 1; }
+.check { display: flex; gap: 8px; align-items: center; font-size: 14px; padding: 5px 0; cursor: pointer; }
+.check input { width: 16px; height: 16px; accent-color: var(--acento); }
+
+#status {
+  margin: 18px 0 0; padding: 10px 12px; font-size: 13px; line-height: 1.45;
+  background: #0e1119; border: 1px solid var(--borda); border-radius: 9px;
+  color: var(--muted); white-space: pre-line;
+}
+#status.erro { color: #ff9aa5; border-color: #5c2730; }
+footer { color: var(--muted); font-size: 11.5px; line-height: 1.5; margin-top: 16px; }
+
+@media (max-width: 760px) {
+  body { flex-direction: column; }
+  #palco { flex: 1 1 55%; }
+  #painel { width: 100%; flex: 1 1 45%; border-left: none; border-top: 1px solid var(--borda); }
+  #preview { width: 112px; }
+}

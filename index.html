@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meu VTuber de Skin — privado</title>
+<meta name="description" content="VTuber privado compatível com skins voxel 64x64. Webcam, microfone e skin são processados só no seu navegador.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-fundo="escuro">
+<main id="palco" aria-label="Palco do avatar">
+  <canvas id="cena"></canvas>
+  <video id="preview" playsinline muted hidden></video>
+  <div id="aviso-obs" hidden>Clique para iniciar a webcam</div>
+</main>
+
+<aside id="painel" aria-label="Controles">
+  <h1>Meu VTuber de Skin</h1>
+  <p class="sub">Privado e local: webcam, microfone e skin são processados
+     <strong>só neste navegador</strong>. Nada é enviado para servidor.
+     Compatível com skins voxel 64×64 (e legada 64×32 / HD).</p>
+
+  <section>
+    <h2>Skin</h2>
+    <label class="botao arquivo">
+      Enviar skin PNG…
+      <input id="upload-skin" type="file" accept="image/png,image/*" hidden>
+    </label>
+    <button id="skin-padrao" type="button">Usar skin padrão de teste</button>
+    <p class="dica">Arraste o avatar para girar · roda do mouse = zoom.</p>
+  </section>
+
+  <section>
+    <h2>Webcam e microfone</h2>
+    <div class="linha">
+      <button id="btn-webcam" type="button" class="principal">▶ Iniciar webcam</button>
+      <button id="btn-calibrar" type="button" disabled>Calibrar</button>
+    </div>
+    <button id="btn-mic" type="button">🎙 Microfone p/ boca: desligado</button>
+    <label class="check"><input id="chk-espelho" type="checkbox" checked> Espelhar (modo espelho)</label>
+    <label class="check"><input id="chk-preview" type="checkbox" checked> Mostrar preview da webcam</label>
+    <p class="dica">Calibrar: olhe para a câmera, braços relaxados, e clique em Calibrar.</p>
+  </section>
+
+  <section>
+    <h2>Fundo</h2>
+    <div class="linha" role="group" aria-label="Fundo">
+      <button type="button" data-fundo-btn="transparente">Transparente</button>
+      <button type="button" data-fundo-btn="verde">Verde</button>
+      <button type="button" data-fundo-btn="escuro" class="ativo">Escuro</button>
+    </div>
+    <p class="dica">Para OBS: adicione esta página como <em>Browser Source</em> com
+       <code>?obs=1</code> no fim do endereço (interface some, fundo transparente).</p>
+  </section>
+
+  <p id="status" role="status">Carregando…</p>
+  <footer>Projeto pessoal, sem afiliação com Mojang/Microsoft.
+          Bibliotecas e modelos de tracking vêm de CDN público; seu vídeo, áudio e skin não saem daqui.</footer>
+</aside>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "joao-vtuber-privado",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Meu VTuber de Skin — site estático privado (webcam/skin processadas no navegador)",
+  "scripts": {
+    "dev": "python3 -m http.server 8000"
+  }
+}
